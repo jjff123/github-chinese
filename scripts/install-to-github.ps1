@@ -1,4 +1,4 @@
-# 把本仓库安装到你自己的 GitHub 账号（新建仓库 → 推送 → 开启 Pages 安装页）
+﻿# 把本仓库安装到你自己的 GitHub 账号（新建仓库 → 推送 → 开启 Pages 安装页）
 #
 # 用法（在本目录下）：
 #   powershell -ExecutionPolicy Bypass -File .\scripts\install-to-github.ps1 -Token "ghp_xxx"
