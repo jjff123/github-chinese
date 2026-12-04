@@ -1,5 +1,11 @@
 # 安装到 GitHub（个人仓库 + 一键安装页）
 
+> **已部署**（2026-12-04）
+> - 仓库：<https://github.com/jjff123/github-chinese>
+> - 一键安装页：<https://jjff123.github.io/github-chinese/>
+> - 脚本直链：<https://raw.githubusercontent.com/jjff123/github-chinese/main/main.user.js>
+
+
 本目录是 [github-chinese](https://github.com/maboloshi/github-chinese)（GitHub 中文化插件）的安装副本，
 已额外加入 **Pages 安装页** 与 **一键安装脚本**，便于装到自己的 GitHub 账号并给他人分享安装链接。
 
