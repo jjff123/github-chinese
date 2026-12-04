@@ -96,7 +96,7 @@
     // 项目页：第一段是仓库名；用户页（user.github.io）则仓库名等于 user.github.io
     repo = (seg.length && seg[0] !== 'docs' && seg[0].indexOf('.') === -1) ? seg[0] : (user + '.github.io');
   }
-  var base = user ? ('https://raw.githubusercontent.com/' + user + '/' + repo + '/main/') : '';
+  var base = user ? ('https://raw.githubusercontent.com/' + user + '/' + repo + '/main/') : '../';
   var raw = base + 'main.user.js';
   var rawLoc = base + 'locals.js';
 
