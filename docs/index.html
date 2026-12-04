@@ -49,6 +49,7 @@
   <div class="row">
     <a id="install" class="btn" href="#" rel="noopener">⬇ 一键安装脚本</a>
     <a id="repo" class="btn ghost" href="#" rel="noopener">查看仓库</a>
+    <a id="offline" class="btn ghost" href="#" rel="noopener" title="词库已内联，不需要再联网加载 locals.js">离线版安装</a>
   </div>
   <div id="status" class="status">正在检测用户脚本管理器…</div>
 
@@ -59,9 +60,11 @@
       <h3>1. 先装脚本管理器</h3>
       <p>Tampermonkey（篡改猴）适用于 Chrome / Edge / Firefox / Safari；Violentmonkey 可作为替代。</p>
       <p style="margin-top:8px">
-        <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener">Tampermonkey ↗</a> ·
+        <a href="https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo" target="_blank" rel="noopener">Chrome 商店 · Tampermonkey ↗</a> ·
+        <a href="https://microsoftedge.microsoft.com/addons/detail/tampermonkey/iikmkjmpaadaobahmlepeloendndfphd" target="_blank" rel="noopener">Edge 商店 ↗</a> ·
         <a href="https://violentmonkey.github.io/get-it/" target="_blank" rel="noopener">Violentmonkey ↗</a>
       </p>
+      <p style="margin-top:8px;color:var(--muted);font-size:13px">商店打不开时：先连代理再刷新本页。</p>
     </div>
     <div class="box">
       <h3>2. 点上面的一键安装</h3>
@@ -73,6 +76,7 @@
   <div class="tip">
     <b>手动安装（没有管理器弹窗时）：</b>把 <a id="raw" href="#" rel="noopener">main.user.js</a> 的内容全选复制，
     在管理器里新建脚本、粘贴、保存；再同样导入 <a id="rawloc" href="#" rel="noopener">locals.js</a> 到同一命名空间。
+    <br>如果 <code>@require</code> 加载词库失败（页面无中文、控制台报 locals.js 未加载），改用<a id="rawOff2" href="#" rel="noopener">离线版 main.offline.user.js</a>：词库已内联，装完即用。
   </div>
 
   <hr>
@@ -98,10 +102,13 @@
   }
   var base = user ? ('https://raw.githubusercontent.com/' + user + '/' + repo + '/main/') : '../';
   var raw = base + 'main.user.js';
+  var rawOff = base + 'main.offline.user.js';
   var rawLoc = base + 'locals.js';
 
   var $ = function (id) { return document.getElementById(id); };
   $('install').href = raw;
+  $('offline').href = rawOff;
+  $('rawOff2').href = rawOff;
   $('raw').href = raw;
   $('rawloc').href = rawLoc;
   if (user) $('repo').href = 'https://github.com/' + user + '/' + repo;
