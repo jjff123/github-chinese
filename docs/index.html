@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub 中文化插件 · 一键安装</title>
+<meta name="description" content="让 GitHub 界面全面中文化的用户脚本：一键安装页、使用说明与备用安装方式。">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --border:#30363d; --fg:#e6edf3; --muted:#8b949e;
+    --accent:#238636; --accent2:#2ea043; --link:#58a6ff; --warn:#d29922;
+  }
+  @media (prefers-color-scheme: light){
+    :root{--bg:#f6f8fa;--panel:#ffffff;--border:#d0d7de;--fg:#1f2328;--muted:#59636e;--accent:#1f883d;--accent2:#1a7f37;--link:#0969da;--warn:#9a6700;}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Microsoft YaHei",Helvetica,Arial,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:32px 16px}
+  .card{width:100%;max-width:760px;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:36px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+  h1{font-size:26px;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 24px;font-size:14px}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:13px 26px;border-radius:8px;border:1px solid rgba(240,246,252,.1);transition:.15s}
+  .btn:hover{background:var(--accent2);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--border);font-weight:500}
+  .btn.ghost:hover{background:rgba(110,118,129,.12);transform:none}
+  .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .status{margin-top:14px;font-size:13px;color:var(--muted);min-height:20px}
+  .status.ok{color:#3fb950}
+  .status.warn{color:var(--warn)}
+  ol{padding-left:22px;color:var(--muted);font-size:14px}
+  ol b{color:var(--fg);font-weight:600}
+  code{background:rgba(110,118,129,.18);padding:2px 6px;border-radius:5px;font-size:13px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}.card{padding:24px}}
+  .box{border:1px solid var(--border);border-radius:10px;padding:16px}
+  .box h3{margin:0 0 8px;font-size:15px}
+  .box p{margin:0;color:var(--muted);font-size:13px}
+  hr{border:0;border-top:1px solid var(--border);margin:26px 0}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .tip{border-left:3px solid var(--warn);padding:10px 14px;background:rgba(210,153,34,.08);border-radius:0 8px 8px 0;font-size:13.5px;color:var(--muted);margin-top:18px}
+  .tip b{color:var(--fg)}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>GitHub 中文化插件</h1>
+  <p class="sub">让 GitHub 界面全面中文化 · 用户脚本（userscript）· 源自 52cik/github-hans</p>
+
+  <div class="row">
+    <a id="install" class="btn" href="#" rel="noopener">⬇ 一键安装脚本</a>
+    <a id="repo" class="btn ghost" href="#" rel="noopener">查看仓库</a>
+  </div>
+  <div id="status" class="status">正在检测用户脚本管理器…</div>
+
+  <hr>
+
+  <div class="grid">
+    <div class="box">
+      <h3>1. 先装脚本管理器</h3>
+      <p>Tampermonkey（篡改猴）适用于 Chrome / Edge / Firefox / Safari；Violentmonkey 可作为替代。</p>
+      <p style="margin-top:8px">
+        <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener">Tampermonkey ↗</a> ·
+        <a href="https://violentmonkey.github.io/get-it/" target="_blank" rel="noopener">Violentmonkey ↗</a>
+      </p>
+    </div>
+    <div class="box">
+      <h3>2. 点上面的一键安装</h3>
+      <p>管理器会弹出安装页，点「安装」即可。之后打开任意 GitHub 页面就是中文了。</p>
+      <p style="margin-top:8px">词库 <code>locals.js</code> 由 <code>@require</code> 自动加载，无需手动下载。</p>
+    </div>
+  </div>
+
+  <div class="tip">
+    <b>手动安装（没有管理器弹窗时）：</b>把 <a id="raw" href="#" rel="noopener">main.user.js</a> 的内容全选复制，
+    在管理器里新建脚本、粘贴、保存；再同样导入 <a id="rawloc" href="#" rel="noopener">locals.js</a> 到同一命名空间。
+  </div>
+
+  <hr>
+
+  <h3 style="font-size:15px;margin:0 0 8px">安装后怎么用</h3>
+  <ol>
+    <li>打开 <a href="https://github.com" target="_blank" rel="noopener">github.com</a>，界面菜单、按钮、设置项变为中文。</li>
+    <li>点浏览器右上角管理器图标 → 本脚本 → <b>设置</b>，可开关「正则替换」「简介翻译」「漏译词条」等。</li>
+    <li>GitHub 改版后脚本若失效，回到本页重新点一键安装即可更新到最新版。</li>
+  </ol>
+</main>
+
+<script>
+(function () {
+  // 由 Pages 地址推断 raw 地址：USER.github.io/REPO/... 或 USER.github.io/...
+  var host = location.hostname;
+  var seg = location.pathname.split('/').filter(Boolean);
+  var user = host.endsWith('.github.io') ? host.slice(0, -'.github.io'.length) : '';
+  var repo = '';
+  if (user) {
+    // 项目页：第一段是仓库名；用户页（user.github.io）则仓库名等于 user.github.io
+    repo = (seg.length && seg[0] !== 'docs' && seg[0].indexOf('.') === -1) ? seg[0] : (user + '.github.io');
+  }
+  var base = user ? ('https://raw.githubusercontent.com/' + user + '/' + repo + '/main/') : '';
+  var raw = base + 'main.user.js';
+  var rawLoc = base + 'locals.js';
+
+  var $ = function (id) { return document.getElementById(id); };
+  $('install').href = raw;
+  $('raw').href = raw;
+  $('rawloc').href = rawLoc;
+  if (user) $('repo').href = 'https://github.com/' + user + '/' + repo;
+
+  var st = $('status');
+  var hasTM = typeof GM_info !== 'undefined';
+  var hasVM = !!document.querySelector('script[src*="violentmonkey"]');
+  if (raw) {
+    st.textContent = hasTM
+      ? '已检测到用户脚本管理器：点「一键安装脚本」即可。'
+      : '未检测到用户脚本管理器 —— 请先按下面第 1 步安装 Tampermonkey，再回来点一键安装。';
+    st.className = 'status ' + (hasTM ? 'ok' : 'warn');
+  }
+})();
+</script>
+</body>
+</html>
